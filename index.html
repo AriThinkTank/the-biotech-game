@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE BIOECONOMY GAUNTLET — A Regulatory Comic</title>
+<meta name="description" content="A comic-book guide to how India regulates its biotech sector: drugs, GM crops, gene editing, medical devices, biofuels and biotech startups — the bodies, the bottlenecks, the fixes, and how the rest of the world does it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Anton&family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4e9cd;
+  --paper2:#efe0bd;
+  --ink:#181410;
+  --red:#d83a2f;
+  --blue:#1d6fb8;
+  --green:#2f8f4e;
+  --gold:#f2a900;
+  --magenta:#e84393;
+  --cyan:#23b0c4;
+  --shadow:6px 6px 0 var(--ink);
+  --shadow-sm:4px 4px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Comic Neue',system-ui,sans-serif;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(var(--ink) 0.9px, transparent 1px),
+    radial-gradient(var(--ink) 0.9px, transparent 1px);
+  background-size:14px 14px,14px 14px;
+  background-position:0 0,7px 7px;
+  background-blend-mode:normal;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+/* a translucent paper wash so the halftone dots stay faint */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background:var(--paper);
+  opacity:.86;
+  z-index:-1;
+  pointer-events:none;
+}
+img,svg{display:block;max-width:100%}
+a{color:var(--blue)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+
+/* ---------- shared comic furniture ---------- */
+.sfx{
+  font-family:'Bangers',cursive;
+  color:var(--gold);
+  -webkit-text-stroke:2px var(--ink);
+  paint-order:stroke fill;
+  letter-spacing:1px;
+  line-height:.9;
+  transform:rotate(-6deg);
+  display:inline-block;
+}
+.stamp{
+  font-family:'Anton',sans-serif;
+  text-transform:uppercase;
+  border:3px double currentColor;
+  border-radius:8px;
+  padding:.15em .5em;
+  letter-spacing:2px;
+  transform:rotate(-9deg);
+  display:inline-block;
+  font-size:.95rem;
+  opacity:.92;
+}
+.stamp.ok{color:var(--green)}
+.stamp.warn{color:var(--gold)}
+.stamp.bad{color:var(--red)}
+.eyebrow{
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:.72rem;
+  color:var(--ink);
+  background:var(--gold);
+  border:2px solid var(--ink);
+  padding:2px 8px;
+  display:inline-block;
+}
+
+/* ---------- COVER ---------- */
+.cover{
+  position:relative;
+  border-bottom:8px solid var(--ink);
+  padding:46px 0 38px;
+  overflow:hidden;
+}
+.cover .burst{
+  position:absolute;top:18px;right:-40px;
+  width:230px;height:230px;
+  background:var(--red);
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  display:grid;place-items:center;
+  transform:rotate(12deg);
+  border:0;
+  z-index:2;
+}
+.cover .burst span{
+  font-family:'Bangers',cursive;color:var(--paper);
+  text-align:center;line-height:.92;font-size:1.05rem;
+  transform:rotate(-12deg);width:140px;
+  -webkit-text-stroke:1px var(--ink);paint-order:stroke fill;
+}
+.cover .burst b{font-size:1.7rem;display:block}
+.cover-issue{
+  font-family:'Space Mono',monospace;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;font-size:.8rem;
+  border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);
+  padding:6px 0;margin-bottom:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+.cover h1{
+  font-family:'Bangers',cursive;
+  font-size:clamp(3rem,11vw,7.5rem);
+  line-height:.86;margin:.1em 0;
+  color:var(--gold);
+  -webkit-text-stroke:3px var(--ink);
+  paint-order:stroke fill;
+  text-shadow:7px 7px 0 var(--red);
+  max-width:14ch;
+}
+.cover .sub{
+  font-size:clamp(1.05rem,2.4vw,1.45rem);
+  font-weight:700;max-width:60ch;margin-top:.4em;
+}
+.cover .sub .hl{background:var(--gold);padding:0 .2em;border:2px solid var(--ink)}
+.cover .blurb{
+  margin-top:18px;font-style:italic;max-width:55ch;font-size:1.02rem;
+  border-left:5px solid var(--red);padding-left:12px;
+}
+
+/* ---------- HERO SELECT ---------- */
+.section-head{
+  font-family:'Bangers',cursive;
+  font-size:clamp(2rem,6vw,3.4rem);
+  line-height:.9;margin:0 0 4px;
+  -webkit-text-stroke:2px var(--ink);
+  color:var(--paper);
+  text-shadow:4px 4px 0 var(--ink);
+  paint-order:stroke fill;
+}
+.select-zone{padding:40px 0 26px}
+.select-intro{font-weight:700;max-width:62ch;margin:0 0 22px}
+.rack{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  gap:16px;
+}
+.hero-card{
+  background:var(--paper);
+  border:4px solid var(--ink);
+  box-shadow:var(--shadow-sm);
+  padding:14px 14px 16px;
+  cursor:pointer;
+  text-align:left;
+  font-family:inherit;
+  color:inherit;
+  transition:transform .12s ease, box-shadow .12s ease;
+  display:flex;flex-direction:column;gap:8px;
+  position:relative;
+}
+.hero-card:hover,.hero-card:focus-visible{
+  transform:translate(-2px,-2px);
+  box-shadow:8px 8px 0 var(--ink);
+  outline:none;
+}
+.hero-card .tag{
+  position:absolute;top:-12px;right:8px;
+  font-family:'Space Mono',monospace;font-weight:700;font-size:.62rem;
+  background:var(--ink);color:var(--paper);padding:2px 6px;letter-spacing:1px;
+  transform:rotate(3deg);
+}
+.hero-card svg{width:78px;height:78px;margin:0 auto}
+.hero-card h3{font-family:'Anton',sans-serif;font-size:1.18rem;margin:2px 0 0;text-transform:uppercase;letter-spacing:.5px;text-align:center}
+.hero-card .role{font-size:.82rem;font-weight:700;text-align:center;color:var(--blue);margin-top:-2px}
+.hero-card .quest{font-size:.82rem;line-height:1.35}
+.hero-card .diff{font-family:'Space Mono',monospace;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-top:auto}
+.diff .dot{color:var(--red)}
+.diff .dot.off{color:#c9bb98}
+
+/* ---------- CHAPTERS ---------- */
+.chapter{padding:30px 0 10px;border-top:8px solid var(--ink)}
+.chapter-banner{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  background:var(--ink);
+  margin:0 -9999px 26px;padding:18px 9999px;
+}
+.chapter-banner .who{width:84px;height:84px;flex:0 0 auto;background:var(--paper);border:3px solid var(--paper);border-radius:50%}
+.chapter-banner .meta{color:var(--paper)}
+.chapter-banner .issue{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:3px;font-size:.7rem;text-transform:uppercase;color:var(--gold)}
+.chapter-banner h2{font-family:'Bangers',cursive;font-size:clamp(1.9rem,5.4vw,3.1rem);line-height:.92;margin:2px 0;color:var(--paper);-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
+.chapter-banner .logline{color:var(--paper);font-weight:700;max-width:60ch;font-size:.98rem;opacity:.95}
+
+/* panel grid */
+.panels{display:flex;flex-direction:column;gap:30px}
+.panel{
+  background:#fffdf6;
+  border:4px solid var(--ink);
+  box-shadow:var(--shadow);
+  padding:18px 18px 20px;
+  position:relative;
+  opacity:0;transform:translateY(28px);
+  transition:opacity .5s ease,transform .5s ease;
+}
+.panel.in{opacity:1;transform:none}
+.panel.tilt-l{transform:translateY(28px) rotate(-.6deg)}
+.panel.tilt-l.in{transform:rotate(-.6deg)}
+.panel.tilt-r{transform:translateY(28px) rotate(.7deg)}
+.panel.tilt-r.in{transform:rotate(.7deg)}
+.panel .stage{
+  font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:1px;
+  background:var(--ink);color:var(--paper);
+  display:inline-block;padding:3px 10px;font-size:.82rem;margin-bottom:4px;
+}
+.panel .sfx-corner{position:absolute;top:-22px;left:-10px;font-size:2.2rem;z-index:3}
+.panel h4{font-family:'Anton',sans-serif;font-size:1.5rem;text-transform:uppercase;letter-spacing:.5px;margin:.1em 0 .5em;line-height:1}
+.panel .cost{
+  position:absolute;top:14px;right:14px;
+  font-family:'Space Mono',monospace;font-weight:700;font-size:.72rem;
+  text-align:right;color:var(--ink);
+}
+.panel .cost span{display:block}
+.panel .cost .t{color:var(--red)}
+.panel .cost .m{color:#7a6a3c}
+
+/* dialogue / speech bubbles */
+.beat{display:flex;gap:14px;align-items:flex-start;margin:10px 0 14px}
+.beat.right{flex-direction:row-reverse}
+.beat .avatar{width:66px;height:66px;flex:0 0 auto;border:3px solid var(--ink);border-radius:50%;background:var(--paper);overflow:hidden}
+.bubble{
+  position:relative;background:var(--paper);border:3px solid var(--ink);
+  border-radius:18px;padding:10px 14px;font-weight:700;flex:1;
+}
+.bubble .nm{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.5px;font-size:.82rem;color:var(--blue);display:block;margin-bottom:1px}
+.beat .bubble::after{
+  content:"";position:absolute;top:18px;left:-14px;
+  border-width:8px 14px 8px 0;border-style:solid;border-color:transparent var(--ink) transparent transparent;
+}
+.beat .bubble::before{
+  content:"";position:absolute;top:18px;left:-9px;z-index:1;
+  border-width:7px 12px 7px 0;border-style:solid;border-color:transparent var(--paper) transparent transparent;
+}
+.beat.right .bubble::after{left:auto;right:-14px;transform:scaleX(-1)}
+.beat.right .bubble::before{left:auto;right:-9px;transform:scaleX(-1)}
+.beat.narrator .bubble{background:#fff6da;border-style:dashed;font-style:italic}
+.beat.narrator .bubble .nm{color:var(--ink)}
+
+/* info modules */
+.mod{border:3px solid var(--ink);padding:11px 13px;margin:11px 0;position:relative;background:#fff;color:var(--ink)}
+.mod p{color:var(--ink)}
+.mod .lab{
+  font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:1px;
+  font-size:.82rem;display:inline-block;padding:2px 8px;margin:-24px 0 6px -3px;color:var(--paper);
+}
+.mod p{margin:.3em 0}
+.mod.happening{border-color:var(--blue);background:#eef5fc}
+.mod.happening .lab{background:var(--blue)}
+.mod.bottleneck{border-color:var(--red);background:#fdecea}
+.mod.bottleneck .lab{background:var(--red)}
+.mod.abroad{border-color:var(--green);background:#eef7f0}
+.mod.abroad .lab{background:var(--green)}
+.mod.fix{border-color:var(--ink);background:#fff7e0}
+.mod.fix .lab{background:var(--gold);color:var(--ink)}
+.mod.note{border-style:dashed;border-color:#9b8a5e;background:#fbf6e7}
+.mod.note .lab{background:#9b8a5e}
+.mod.note p{font-family:'Space Mono',monospace;font-size:.82rem;line-height:1.5}
+.mod b{background:rgba(242,169,0,.35);padding:0 2px}
+.mod.abroad b{background:rgba(47,143,78,.2)}
+.mod.bottleneck b{background:rgba(216,58,47,.16)}
+
+/* decision panel */
+.panel.decision{background:#1d1812;color:var(--paper);border-color:var(--gold)}
+.panel.decision .stage{background:var(--gold);color:var(--ink)}
+.panel.decision h4{color:var(--gold)}
+.panel.decision .prompt{font-weight:700;font-size:1.06rem;margin-bottom:12px}
+.choices{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.choice{
+  text-align:left;font-family:inherit;color:var(--ink);
+  background:var(--paper);border:3px solid var(--paper);
+  padding:12px 14px;cursor:pointer;font-weight:700;
+  box-shadow:4px 4px 0 #000;transition:transform .1s ease;
+}
+.choice:hover,.choice:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000;outline:none}
+.choice .pick{font-family:'Anton',sans-serif;text-transform:uppercase;color:var(--blue);display:block;font-size:.9rem}
+.choice[disabled]{opacity:.45;cursor:default;transform:none;box-shadow:4px 4px 0 #000}
+.choice.chosen{background:var(--gold)}
+.outcome{margin-top:16px;display:none}
+.outcome.show{display:block;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.verdict{font-family:'Bangers',cursive;font-size:1.7rem;letter-spacing:1px;margin:4px 0 10px;color:var(--gold);-webkit-text-stroke:1px #000;paint-order:stroke fill}
+
+/* regulator cards */
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:8px}
+.ref{background:#fffdf6;border:4px solid var(--ink);box-shadow:var(--shadow-sm);padding:14px;position:relative}
+.ref .badge{width:54px;height:54px;float:right;margin:-2px -2px 4px 6px}
+.ref h5{font-family:'Anton',sans-serif;font-size:1.18rem;margin:0;text-transform:uppercase;line-height:1}
+.ref .full{font-size:.78rem;font-weight:700;color:var(--blue);margin:2px 0 6px}
+.ref .min{font-family:'Space Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:1px;background:var(--ink);color:var(--paper);padding:2px 6px;display:inline-block;margin-bottom:6px}
+.ref p{font-size:.86rem;margin:.3em 0}
+
+/* splash / scorecard */
+.splash{border-top:8px solid var(--ink);padding:40px 0;background:var(--ink);color:var(--paper);margin-top:30px}
+.splash h2{font-family:'Bangers',cursive;font-size:clamp(2.2rem,7vw,4rem);color:var(--gold);-webkit-text-stroke:2px #000;paint-order:stroke fill;line-height:.9;margin:0 0 6px}
+.scorecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0}
+.scorecard{border:3px solid var(--paper);padding:14px}
+.scorecard h6{font-family:'Anton',sans-serif;font-size:1.05rem;margin:0 0 6px;color:var(--gold);text-transform:uppercase}
+.scorecard .grade{font-family:'Bangers',cursive;font-size:2.6rem;line-height:.8;float:right}
+.scorecard .grade.a{color:var(--green)}
+.scorecard .grade.f{color:var(--red)}
+.scorecard .grade.c{color:var(--gold)}
+.scorecard p{font-size:.84rem;margin:.3em 0}
+.manifesto{counter-reset:m;list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.manifesto li{position:relative;padding-left:54px;border-left:4px solid var(--gold);padding-bottom:6px}
+.manifesto li::before{counter-increment:m;content:counter(m,decimal-leading-zero);position:absolute;left:8px;top:-4px;font-family:'Bangers',cursive;font-size:2rem;color:var(--gold)}
+.manifesto li b{color:var(--gold)}
+
+/* footer / sources */
+.foot{border-top:8px solid var(--ink);padding:30px 0 60px}
+.foot h3{font-family:'Anton',sans-serif;text-transform:uppercase}
+.sources{columns:2;column-gap:30px;font-size:.84rem}
+.sources li{margin-bottom:8px;break-inside:avoid}
+.disclaimer{font-family:'Space Mono',monospace;font-size:.72rem;margin-top:18px;border:2px dashed var(--ink);padding:10px;line-height:1.6}
+
+/* ---------- HUD ---------- */
+.hud{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:var(--ink);color:var(--paper);
+  border-top:4px solid var(--gold);
+  transform:translateY(110%);transition:transform .3s ease;
+  font-family:'Space Mono',monospace;
+}
+.hud.show{transform:none}
+.hud .inner{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hud .file{display:flex;align-items:center;gap:10px;min-width:160px}
+.hud .file svg{width:34px;height:34px}
+.hud .file .nm{font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:.74rem;line-height:1.1}
+.hud .file .nm small{display:block;color:var(--gold);font-size:.62rem;letter-spacing:2px}
+.hud .stats{display:flex;gap:16px;flex-wrap:wrap;flex:1}
+.hud .stat{font-size:.72rem;text-transform:uppercase;letter-spacing:1px}
+.hud .stat b{display:block;font-size:1.05rem;color:var(--gold);font-family:'Bangers',cursive;letter-spacing:1px}
+.hud .frust{min-width:150px}
+.hud .frust .bar{height:14px;border:2px solid var(--paper);background:#000;margin-top:3px}
+.hud .frust .fill{height:100%;width:0;background:var(--red);transition:width .4s ease}
+.hud .close{background:none;border:2px solid var(--paper);color:var(--paper);font-family:inherit;cursor:pointer;padding:3px 8px;font-size:.7rem}
+.hud .close:hover{background:var(--paper);color:var(--ink)}
+.toplink{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--gold);border-bottom:3px solid var(--ink);transform:translateY(-110%);transition:transform .25s ease}
+.toplink.show{transform:none}
+.toplink .inner{max-width:1100px;margin:0 auto;padding:6px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.toplink a{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--ink);text-decoration:none;font-size:.9rem}
+.toplink .menu{display:flex;gap:14px;flex-wrap:wrap}
+.toplink .menu a{font-size:.74rem;border-bottom:2px solid transparent}
+.toplink .menu a:hover{border-color:var(--ink)}
+
+@media(max-width:720px){
+  .choices{grid-template-columns:1fr}
+  .sources{columns:1}
+  .cover .burst{width:160px;height:160px;top:8px;right:-30px}
+  .cover .burst span{font-size:.85rem;width:100px}
+  .cover .burst b{font-size:1.25rem}
+  .hud .frust{order:5;width:100%}
+  .toplink .menu{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+  .panel{opacity:1;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG SYMBOL LIBRARY (original art) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- generic face base used by characters -->
+  </defs>
+
+  <!-- MIRA — plant scientist -->
+  <symbol id="ch-mira" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#eef7f0"/>
+    <circle cx="50" cy="46" r="26" fill="#e8b894" stroke="#181410" stroke-width="3"/>
+    <path d="M24 44c0-18 14-28 26-28s26 10 26 28c-6-6-16-9-26-9s-20 3-26 9z" fill="#2b211a" stroke="#181410" stroke-width="3"/>
+    <circle cx="41" cy="46" r="3.4" fill="#181410"/><circle cx="59" cy="46" r="3.4" fill="#181410"/>
+    <rect x="34" y="40" width="14" height="10" rx="5" fill="none" stroke="#181410" stroke-width="2.5"/>
+    <rect x="52" y="40" width="14" height="10" rx="5" fill="none" stroke="#181410" stroke-width="2.5"/>
+    <path d="M48 50h4" stroke="#181410" stroke-width="2.5"/>
+    <path d="M44 58q6 5 12 0" fill="none" stroke="#181410" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M50 72v18M50 82l-9-6M50 78l9-6" stroke="#2f8f4e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M41 76q-7-1-9-7 7-1 9 7zM59 72q7-2 9-8-8-1-9 8z" fill="#2f8f4e" stroke="#181410" stroke-width="2"/>
+  </symbol>
+
+  <!-- ANAYA — biologic founder -->
+  <symbol id="ch-anaya" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#eef5fc"/>
+    <circle cx="50" cy="44" r="25" fill="#d9a06b" stroke="#181410" stroke-width="3"/>
+    <path d="M25 46c2-22 48-22 50 0 0 0-4-16-25-16S25 46 25 46z" fill="#181410"/>
+    <path d="M27 44q-3 14 4 22M73 44q3 14-4 22" fill="#181410"/>
+    <circle cx="41" cy="44" r="3.3" fill="#181410"/><circle cx="59" cy="44" r="3.3" fill="#181410"/>
+    <path d="M45 56q5 4 10 0" fill="none" stroke="#181410" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="30" y="70" width="40" height="22" fill="#fff" stroke="#181410" stroke-width="3"/>
+    <path d="M50 70v22" stroke="#181410" stroke-width="2"/>
+    <circle cx="62" cy="30" r="9" fill="#1d6fb8" stroke="#181410" stroke-width="2"/>
+    <path d="M62 25v10M57 30h10" stroke="#fff" stroke-width="2.4"/>
+  </symbol>
+
+  <!-- RISHI — medtech founder -->
+  <symbol id="ch-rishi" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#fdf0ee"/>
+    <circle cx="50" cy="45" r="25" fill="#caa06f" stroke="#181410" stroke-width="3"/>
+    <path d="M26 42q4-20 24-20t24 20q-8-8-24-8t-24 8z" fill="#3a2a1e" stroke="#181410" stroke-width="3"/>
+    <circle cx="41" cy="45" r="3.3" fill="#181410"/><circle cx="59" cy="45" r="3.3" fill="#181410"/>
+    <path d="M44 56h12" stroke="#181410" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="30" y="69" width="40" height="23" fill="#1d6fb8" stroke="#181410" stroke-width="3"/>
+    <path d="M36 69l6 10 8-10M50 79v13" stroke="#fff" stroke-width="2.4" fill="none"/>
+    <circle cx="68" cy="74" r="7" fill="#d83a2f" stroke="#181410" stroke-width="2"/>
+    <path d="M68 70v8M64 74h8" stroke="#fff" stroke-width="2.2"/>
+  </symbol>
+
+  <!-- URJA — biofuel entrepreneur -->
+  <symbol id="ch-urja" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#fff6df"/>
+    <circle cx="50" cy="45" r="25" fill="#e0a866" stroke="#181410" stroke-width="3"/>
+    <path d="M25 47c0-20 50-20 50 0l-6-3q-19-7-38 0z" fill="#181410"/>
+    <circle cx="41" cy="46" r="3.3" fill="#181410"/><circle cx="59" cy="46" r="3.3" fill="#181410"/>
+    <path d="M43 56q7 5 14 0" fill="none" stroke="#181410" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M30 33l40-6" stroke="#181410" stroke-width="3"/>
+    <rect x="32" y="70" width="36" height="22" fill="#2f8f4e" stroke="#181410" stroke-width="3"/>
+    <path d="M58 64c4 4 4 9 0 12-3-2-3-8 0-12z" fill="#f2a900" stroke="#181410" stroke-width="2"/>
+  </symbol>
+
+  <!-- SIA — startup founder -->
+  <symbol id="ch-sia" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#f7eefb"/>
+    <circle cx="50" cy="45" r="25" fill="#d99c78" stroke="#181410" stroke-width="3"/>
+    <path d="M25 50q-2-26 25-26t25 26q-5-18-25-18T25 50z" fill="#5b2a8c" stroke="#181410" stroke-width="3"/>
+    <path d="M25 50q0 16 6 20M75 50q0 16-6 20" fill="#5b2a8c"/>
+    <circle cx="41" cy="46" r="3.3" fill="#181410"/><circle cx="59" cy="46" r="3.3" fill="#181410"/>
+    <path d="M44 57q6 4 12 0" fill="none" stroke="#181410" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="31" y="71" width="38" height="21" fill="#e84393" stroke="#181410" stroke-width="3"/>
+    <path d="M66 28l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z" fill="#f2a900" stroke="#181410" stroke-width="1.6"/>
+  </symbol>
+
+  <!-- agency badge: generic stamp -->
+  <symbol id="badge" viewBox="0 0 60 60">
+    <circle cx="30" cy="30" r="27" fill="none" stroke="#181410" stroke-width="3"/>
+    <circle cx="30" cy="30" r="20" fill="none" stroke="#181410" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <path id="badgeStar" d="M30 14l3.5 8 8.6.6-6.6 5.6 2.1 8.4L30 40.6 22.4 45.2l2.1-8.4-6.6-5.6 8.6-.6z" fill="#f2a900" stroke="#181410" stroke-width="1.5"/>
+  </symbol>
+
+  <!-- file folder icon for HUD -->
+  <symbol id="folder" viewBox="0 0 40 40">
+    <path d="M3 9h12l3 4h19v22H3z" fill="#f2a900" stroke="#181410" stroke-width="2.5"/>
+    <path d="M3 13h34" stroke="#181410" stroke-width="1.5"/>
+  </symbol>
+
+  <!-- globe for abroad -->
+  <symbol id="globe" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="16" fill="#2f8f4e" stroke="#181410" stroke-width="2.5"/>
+    <path d="M4 20h32M20 4v32M9 11q11 9 22 0M9 29q11-9 22 0" fill="none" stroke="#fff" stroke-width="1.6"/>
+  </symbol>
+</svg>
+
+<!-- ============ TOP NAV (appears on scroll) ============ -->
+<div class="toplink" id="toplink"><div class="inner">
+  <a href="#top">⮝ THE BIOECONOMY GAUNTLET</a>
+  <nav class="menu" id="navmenu"></nav>
+</div></div>
+
+<!-- ============ COVER ============ -->
+<header class="cover" id="top">
+  <div class="burst"><span>ONLY <b>$195.3B</b> AT STAKE!</span></div>
+  <div class="wrap">
+    <div class="cover-issue">
+      <span>ISSUE #1 · THE REGULATORY UNIVERSE</span>
+      <span>INDIA · EST. 1986 (EPA) · PRICELESS</span>
+    </div>
+    <h1>THE BIOECONOMY GAUNTLET</h1>
+    <p class="sub">India's bioeconomy is worth <span class="hl">$195.3 billion</span> and growing 18% a year. To get a single product to market, our heroes must survive a maze of <span class="hl">six biosafety authorities</span>, <span class="hl">ten ministries</span>, central <em>and</em> state regulators, and the occasional 20-year court case.</p>
+    <p class="blurb">A comic for the curious and the policy-pilled alike. Pick a hero, scroll their journey, collect rubber stamps, watch your years and rupees evaporate — and learn exactly where India's biotech rules help, where they break, and how the rest of the world does it.</p>
+  </div>
+</header>
+
+<!-- ============ HERO SELECT ============ -->
+<section class="select-zone wrap" id="heroes">
+  <div class="eyebrow">Character Select</div>
+  <h2 class="section-head">CHOOSE YOUR HERO</h2>
+  <p class="select-intro">Each hero starts somewhere different and faces a different set of referees. Same country, wildly different rulebooks. Click anyone to drop into their issue. The dossier bar at the bottom tracks the damage.</p>
+  <div class="rack" id="rack"></div>
+</section>
+
+<!-- ============ CHAPTERS (rendered by JS) ============ -->
+<main id="chapters"></main>
+
+<!-- ============ REFEREES GALLERY (rendered by JS) ============ -->
+<section class="chapter wrap" id="referees">
+  <div class="eyebrow">Know Your Referees</div>
+  <h2 class="section-head" style="margin-bottom:14px">THE ALPHABET BOSSES</h2>
+  <p class="select-intro">India has no single "bioeconomy regulator." Instead, jurisdiction depends on what you're making, what it's for, and what stage you're at. Meet the recurring cast. The first six are the "competent authorities" set up under the Rules of 1989.</p>
+  <div class="refs" id="refs"></div>
+</section>
+
+<!-- ============ SCORECARD + MANIFESTO ============ -->
+<section class="splash" id="scorecard">
+  <div class="wrap">
+    <div class="eyebrow">End-of-Issue Scorecard</div>
+    <h2>WHO WON, WHO STALLED</h2>
+    <div class="scorecards">
+      <div class="scorecard"><span class="grade a">A</span><h6>Biofuels / Ethanol</h6><p>One ministry, a guaranteed buyer, fixed prices, a capital subsidy and a hard national target. E20 landed in 2025 — five years early. The template for everything else.</p></div>
+      <div class="scorecard"><span class="grade c">C</span><h6>Drugs &amp; Biologics</h6><p>World-class vaccine and biosimilar muscle, and a genuine CAR-T win (NexCAR19). But Subject Expert Committee scheduling has no clock, phases can't run in parallel, and novel modalities outrun the regulator's bandwidth.</p></div>
+      <div class="scorecard"><span class="grade c">C</span><h6>Medical Devices</h6><p>A clean GHTF-style risk classification and a sensible centre/state split — undercut by the predicate-device requirement, a review backlog, and import dependence at the high end.</p></div>
+      <div class="scorecard"><span class="grade f">F</span><h6>GM Food Crops</h6><p>Zero approved for cultivation since Bt cotton in 2002 — despite two crops cleared by the science committee. Blocked by ministers and a 20-year court case, while India happily imports GM-derived oil.</p></div>
+      <div class="scorecard"><span class="grade c">B-</span><h6>Gene-edited Crops</h6><p>The 2022 exemption for edits with no foreign DNA is a real opening, and ICAR has rice varieties ready. Still needs a defined, predictable pathway rather than case-by-case mercy.</p></div>
+      <div class="scorecard"><span class="grade f">D</span><h6>Startup Capital</h6><p>Great science, no public-market exit. With no pre-revenue listing allowed at home, founders ship their companies to Nasdaq, Hong Kong or Singapore — and the jobs and IP go with them.</p></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:10px">The Reform Manifesto</div>
+    <h2 style="font-size:clamp(1.8rem,5vw,2.6rem)">SIX FIXES, ONE PAGE</h2>
+    <ol class="manifesto">
+      <li><b>One biosafety window, with a clock.</b> A single statutory Biotechnology Safety &amp; Regulation Authority (think Brazil's CTNBio) with hard timelines and deemed approval if they're missed — pulling RCGM, GEAC and FSSAI's overlapping roles into one body that doesn't sit inside the environment ministry.</li>
+      <li><b>A lighter, named lane for gene editing.</b> Convert the 2022 no-foreign-DNA exemption into a UK-style precision-breeding pathway, so CRISPR crops don't get dragged through the transgenic gauntlet.</li>
+      <li><b>Split drug science from drug licensing.</b> Give scientific review to an empowered ICMR regulatory-science arm, leave licensing and inspections to CDSCO, set statutory SEC timelines and allow parallel-phase review — with a fast lane and specialist reviewers for mRNA, CAR-T and gene therapy.</li>
+      <li><b>Pass the Seeds Bill.</b> The governing Seeds Act is from 1966. A modern law (drafted 2004, revised 2019, still pending) is the missing legal floor for transgenic and gene-edited varieties.</li>
+      <li><b>Open a public market for biotech.</b> A SEBI Innovation &amp; Biotech Board that lets pre-revenue, research-stage companies list at home — like Nasdaq, Shanghai's STAR Market and Hong Kong's Chapter 18A — so founders stop emigrating for capital.</li>
+      <li><b>Copy the ethanol playbook.</b> Pick a champion ministry, guarantee a buyer, set a dated target and fund the scale-up. It worked for biofuels. Point it at biomanufacturing and agri-biotech next.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<footer class="foot wrap">
+  <div class="eyebrow">The Boring-But-Trustworthy Bit</div>
+  <h3>Sources &amp; further reading</h3>
+  <ul class="sources">
+    <li>India BioEconomy Report (IBER) 2024 / 2025 / 2026 — BIRAC &amp; ABLE, Dept. of Biotechnology.</li>
+    <li>Rules for the Manufacture, Use, Import, Export &amp; Storage of Hazardous Microorganisms / GMOs or Cells, 1989 — under the Environment (Protection) Act, 1986, MoEF&amp;CC.</li>
+    <li>MoEF&amp;CC notification exempting gene-edited (SDN-1/SDN-2, no foreign DNA) plants, 30 March 2022.</li>
+    <li>New Drugs &amp; Clinical Trials Rules, 2019 (and 2022, 2024 amendments); SEC Guidance Document v1.0, CDSCO, 2025.</li>
+    <li>Medical Devices Rules, 2017 (under the Drugs &amp; Cosmetics Act, 1940), CDSCO.</li>
+    <li>National Policy on Biofuels, 2018 (amended 2022); Ethanol Blended Petrol Programme — Ministry of Petroleum &amp; Natural Gas / PIB.</li>
+    <li>"Roadmap for Ethanol Blending in India 2020-25" — NITI Aayog / inter-ministerial expert committee.</li>
+    <li>S&amp;P Global Commodity Insights — India ethanol blending coverage, 2025-26.</li>
+    <li>USDA Foreign Agricultural Service — India Agricultural Biotechnology Annual, 2025.</li>
+    <li>WHO Global Vaccine Market Report, 2024.</li>
+    <li>Nature — commentary on India's GM crop regulation, June 2025.</li>
+    <li>Kiran Mazumdar-Shaw / Biocon — public commentary on regulatory and capital-markets reform.</li>
+    <li>ISAAA — global status of biotech/GM crops; CTNBio (Brazil), CONABIA (Argentina), UK Genetic Technology (Precision Breeding) Act 2023; US FDA, EU EFSA, China NMPA public materials.</li>
+  </ul>
+  <p class="disclaimer">Built as an explainer, not legal or investment advice. Figures are the latest available at time of writing (mid-2026) and are rounded for storytelling; timelines marked on panels are typical/illustrative ranges, not statutory guarantees — many of these processes have no statutory clock, which is rather the point. Characters are invented; the agencies, alas, are real.</p>
+</footer>
+
+<!-- ============ HUD (dossier bar) ============ -->
+<div class="hud" id="hud"><div class="inner">
+  <div class="file">
+    <svg><use href="#folder"/></svg>
+    <div class="nm" id="hudName"><small>CASE FILE</small>—</div>
+  </div>
+  <div class="stats">
+    <div class="stat">Elapsed<b id="hudTime">0 mo</b></div>
+    <div class="stat">Burned<b id="hudMoney">₹0</b></div>
+    <div class="stat">Stamps<b id="hudStamps">0</b></div>
+  </div>
+  <div class="frust">
+    <div class="stat">Frustration <span id="hudFrustPct">0%</span></div>
+    <div class="bar"><div class="fill" id="hudFrust"></div></div>
+  </div>
+  <button class="close" id="hudClose" title="Hide tracker">HIDE</button>
+</div></div>
+
+<script>
+/* ================= DATA ================= */
+/* block helpers: b=beat(narrator), d=dialogue, hp=happening, bn=bottleneck, ab=abroad, fx=fix, nt=note */
+const D = (who,sym,text,side)=>({k:'d',who,sym,text,side:side||'left'});
+const N = (text)=>({k:'b',text});
+const hp=(t)=>({k:'hp',t}); const bn=(t)=>({k:'bn',t}); const ab=(t)=>({k:'ab',t}); const fx=(t)=>({k:'fx',t}); const nt=(t)=>({k:'nt',t});
+
+const CHAPTERS = [
+/* ============================================================= CH1 MIRA */
+{
+ id:'mustard', issue:'ISSUE #2', difficulty:5,
+ hero:{name:'Dr. Mira Mendel', role:'Plant Scientist', sym:'ch-mira', color:'#2f8f4e'},
+ title:'THE TWENTY-YEAR HARVEST',
+ quest:'Get a higher-yielding mustard from her lab bench to a farmer\u2019s field.',
+ logline:'She has a better oilseed. India imports $18 billion of edible oil a year. What could possibly go wrong?',
+ panels:[
+  {stage:'START',title:'A perfectly good seed',sfx:'SPROUT!',tilt:'l',cost:{m:0,cr:0,st:0,fr:0},blocks:[
+    D('Dr. Mira','ch-mira',`I\u2019ve bred a mustard that yields 25\u201330% more oil. India imports over half its cooking oil. Surely the system will roll out the red carpet?`),
+    N(`Narrator: Oh, Mira. Sweet, hopeful Mira.`),
+    hp(`India\u2019s only commercially cultivated GM crop is <b>Bt cotton</b>, approved in 2002. It now covers 90\u201396% of the cotton crop and roughly tripled cotton output. In the 20+ years since, the number of GM <b>food</b> crops approved for cultivation is exactly <b>zero</b>.`),
+  ]},
+  {type:'decision',stage:'CHOICE #1',title:'How will you build it?',
+    prompt:'The single most important decision Mira makes. The technique determines which rulebook applies \u2014 and whether she sees a field this decade.',
+    options:[
+      {pick:'PATH A',label:'Transgenic \u2014 splice in a gene from another organism (like DMH-11 mustard or Bt brinjal).',
+       effect:{m:0,cr:0,st:0,fr:10},verdict:'WELCOME TO THE GAUNTLET',
+       blocks:[
+        bn(`Foreign DNA means it\u2019s a full transgenic GMO. You now owe the entire 8-stage approval chain under the Rules of 1989 \u2014 and the politics that come with it. Keep scrolling; bring snacks.`),
+        nt(`Both crops that took this path \u2014 GM mustard DMH-11 and Bt brinjal \u2014 were cleared by the science committee (GEAC) and still aren\u2019t in farmers\u2019 fields.`)
+       ]},
+      {pick:'PATH B',label:'Gene-edited \u2014 tweak the plant\u2019s own genes (CRISPR, SDN-1/SDN-2), no foreign DNA.',
+       effect:{m:0,cr:0,st:0,fr:0},verdict:'YOU FOUND THE SHORTCUT',
+       blocks:[
+        fx(`On <b>30 March 2022</b>, the environment ministry exempted gene-edited plants with <b>no foreign DNA</b> (SDN-1 and SDN-2) from the full GMO rules. You mostly intimate your Institutional Biosafety Committee and skip the multi-year environmental-release gauntlet.`),
+        ab(`This matches the US, Canada, Japan, Australia, Argentina, Brazil and the UK (<b>Precision Breeding Act 2023</b>), which all treat no-foreign-DNA edits roughly like conventional breeding. The EU still treats them as GMOs after a 2018 court ruling, but is now drafting a lighter category.`),
+        nt(`In May 2025 DBT/ICAR unveiled two genome-edited rice varieties. The opening is real \u2014 but India still lacks a clear, written, end-to-end pathway, so it runs case-by-case.`)
+       ]}
+    ]},
+  {stage:'STAGE 1\u20132',title:'IBSC \u2192 RCGM',sfx:'',tilt:'r',cost:{m:9,cr:2,st:1,fr:8},blocks:[
+    D('Lab gatekeeper',null,`First, your own Institutional Biosafety Committee signs off on contained work. Then it forwards you to RCGM in the science ministry.`,'right'),
+    hp(`<b>IBSC</b> (in your institution) clears lab and greenhouse work and reports up. <b>RCGM</b> (Review Committee on Genetic Manipulation, under the Dept. of Biotechnology) does the scientific risk review and recommends confined field trials. At its 314th meeting (July 2025) RCGM tidied this into risk Categories I\u2013III \u2014 low-risk work can start after merely informing the IBSC.`),
+    nt(`Six "competent authorities" exist under the Rules of 1989: RDAC, IBSC, RCGM, GEAC, plus state (SBCC) and district (DLC) committees. Two ministries, two governments, one seed.`)
+  ]},
+  {stage:'STAGE 3\u20134',title:'Confined field trials (BRL-1, then BRL-2)',sfx:'TICK… TICK…',tilt:'l',cost:{m:30,cr:6,st:1,fr:14},blocks:[
+    D('Dr. Mira','ch-mira',`Two rounds of confined trials, multiple sites, several crop seasons each, mountains of biosafety and food/feed data. I\u2019ve aged.`),
+    hp(`<b>BRL-1</b> then <b>BRL-2</b> trials run under containment, recommended by RCGM and executed by the applicant \u2014 typically 2\u20134 crop seasons each. Sound science. The clock is the problem, not the rigour.`),
+    bn(`There\u2019s a catch states love: even confined trials often need a <b>state No-Objection Certificate</b>. Several states have simply refused, halting centrally-recommended trials \u2014 an effective state veto over national biotech policy.`)
+  ]},
+  {stage:'STAGE 5\u20136',title:'GEAC: the apex boss',sfx:'GAVEL!',tilt:'r',cost:{m:24,cr:8,st:1,fr:18},blocks:[
+    D('GEAC',null,`We are the Genetic Engineering Appraisal Committee, the apex approver, and we sit inside the Environment Ministry. We will review everything. Again.`,'right'),
+    hp(`<b>GEAC</b> reviews all biosafety data and decides on "environmental release." For <b>GM mustard (DMH-11)</b> it granted that clearance in 2017 and again in <b>October 2022</b>. For <b>Bt brinjal</b> it cleared release in <b>2009</b>.`),
+    bn(`A structural conflict: GEAC sits under the <b>environment</b> ministry, whose core mandate is conservation \u2014 not promoting biotechnology. The referee and one of the lobbies share an office.`)
+  ]},
+  {stage:'STAGE 7\u20138',title:'The minister and the court',sfx:'STALL!',tilt:'l',cost:{m:0,cr:0,st:0,fr:26},blocks:[
+    N(`Mira clears the science. Now comes the part with no clock, no criteria, and no exit.`),
+    bn(`<b>Bt brinjal:</b> cleared by GEAC in 2009, then frozen by an <b>indefinite ministerial moratorium in 2010</b>. <b>GM mustard:</b> cleared in 2022, then blocked pending a Supreme Court case (Writ Petition 260 of 2005) that has been running for <b>two decades</b>. Science approved; politics did not.`),
+    bn(`Meanwhile <b>FSSAI</b> has been sitting on GM-food applications since 2017 and has processed <b>none</b>. There is no single window, no lead regulator, and almost no mandatory timelines.`),
+    hp(`The kicker: India bars domestic GM food crops but <b>imports ~13.4 million tonnes of edible oil a year</b> (over half of consumption), and analysts estimate ~30% of India\u2019s edible oil is GM-derived \u2014 soybean and canola oil from GM crops abroad. The safety argument collapses when the oil is already in the pantry.`)
+  ]},
+  {stage:'THE WORLD',title:'Meanwhile, on other planets',sfx:'',tilt:'r',cost:{m:0,cr:0,st:0,fr:0},blocks:[
+    ab(`<b>USA:</b> 120+ GM events across 10 crops, run through a coordinated USDA/EPA/FDA framework; corn, soy and cotton are 90%+ GM. <b>Brazil:</b> ~134 GE events approved via <b>CTNBio</b>, an independent statutory body. <b>Argentina:</b> CONABIA. <b>China &amp; Indonesia:</b> multiple food crops in active deployment.`),
+    ab(`The pattern abroad: an <b>independent, science-led body with deadlines</b>. India\u2019s pattern: scientific clearance that politics and courts can freeze forever.`),
+    fx(`<b>The fix:</b> a standalone <b>National Biotechnology Safety &amp; Regulation Act</b> creating one independent authority (CTNBio/EFSA-style) with statutory timelines and deemed approval, public dossiers, and <b>no state veto</b> over centrally-approved events. Give gene editing its own UK-style lane. And finally <b>pass the Seeds Bill</b> \u2014 the governing Seeds Act is from <b>1966</b> and never imagined a transgene.`)
+  ]},
+ ]
+},
+/* ============================================================= CH2 ANAYA */
+{
+ id:'biologic', issue:'ISSUE #3', difficulty:4,
+ hero:{name:'Anaya', role:'Biologics Founder', sym:'ch-anaya', color:'#1d6fb8'},
+ title:'THE COMMITTEE WILL SEE YOU\u2026 EVENTUALLY',
+ quest:'Take a novel biologic \u2014 maybe even a CAR-T cell therapy \u2014 through human trials to market.',
+ logline:'India makes a quarter of the world\u2019s vaccines and the planet\u2019s cheapest CAR-T. So why does a novel molecule wait 18 months for a meeting?',
+ panels:[
+  {stage:'START',title:'A molecule with promise',sfx:'EUREKA!',tilt:'l',cost:{m:0,cr:0,st:0,fr:0},blocks:[
+    D('Anaya','ch-anaya',`India supplies ~24% of the world\u2019s vaccines and approved <b>NexCAR19</b>, the world\u2019s most affordable CAR-T therapy, in 2023. I have a genuinely novel biologic. Let\u2019s do this.`),
+    hp(`The regulator is <b>CDSCO</b>, headed by the <b>DCGI</b>, under the Health Ministry. The rulebook is the <b>Drugs &amp; Cosmetics Act, 1940</b> plus the <b>New Drugs &amp; Clinical Trials Rules, 2019</b>, which replaced the old Schedule Y and modernised the process considerably.`)
+  ]},
+  {stage:'STAGE 1\u20132',title:'Preclinical + ethics + application',sfx:'',tilt:'r',cost:{m:14,cr:18,st:1,fr:6},blocks:[
+    D('Anaya','ch-anaya',`Lab and animal studies, a registered Ethics Committee, then the clinical-trial application to CDSCO. So far, so global-standard.`),
+    hp(`The NDCT Rules require a registered <b>Ethics Committee</b>, set clearer "new drug" definitions, and align India closer to international (ICH-style) practice. The <b>2024</b> amendment also made CRO registration mandatory.`)
+  ]},
+  {type:'decision',stage:'CHOICE',title:'Is your drug already approved abroad?',
+    prompt:'This one question routes Anaya into the fast lane or the slow lane.',
+    options:[
+      {pick:'YES',label:'It\u2019s already approved in a major regulated market \u2014 I want to trial it here.',
+       effect:{m:1,cr:2,st:1,fr:0},verdict:'DEEMED PERMISSION, 30 DAYS',
+       blocks:[
+        fx(`The NDCT Rules grant <b>deemed permission in 30 days</b> if CDSCO doesn\u2019t respond \u2014 a genuine reform that gives applicants a clock. The 2022 amendment widened these deemed permissions.`),
+        ab(`This mirrors the spirit of the US FDA\u2019s 30-day IND rule, where a trial may proceed unless the FDA places a clinical hold.`)
+       ]},
+      {pick:'NO',label:'It\u2019s first-in-human \u2014 a genuinely novel molecule.',
+       effect:{m:12,cr:6,st:0,fr:22},verdict:'REPORT TO THE SEC',
+       blocks:[
+        bn(`Novel molecules and first-in-human trials still go to the <b>Subject Expert Committee (SEC)</b> \u2014 and SEC scheduling is ad hoc with <b>no statutory timeline</b>. Delays of <b>6\u201318 months</b> are common just to get a hearing.`),
+        nt(`A 2025 SEC Guidance Document (v1.0) tried to professionalise this \u2014 minimum publication thresholds for members, 7-day recommendation windows, 20\u201325 slide briefs. Helpful. Not a statutory clock.`)
+       ]}
+    ]},
+  {stage:'STAGE 3',title:'Phases I \u2192 II \u2192 III',sfx:'AGAIN?!',tilt:'l',cost:{m:30,cr:120,st:2,fr:18},blocks:[
+    D('Anaya','ch-anaya',`Three phases. Fine \u2014 that\u2019s science everywhere. The twist? <b>Each phase needs a fresh SEC review, and I can\u2019t run them in parallel.</b>`),
+    bn(`No parallel review means Phase 1 results can\u2019t be assessed while Phase 2 starts. Sequential gates + un-clocked committees = years added that have nothing to do with safety.`),
+    hp(`India is the world\u2019s <b>3rd-largest clinical-trial destination</b>, with per-patient costs ~50\u201370% below the US/EU and a deep English-speaking research workforce. The demand is here; the throughput is the bottleneck.`)
+  ]},
+  {stage:'STAGE 4',title:'The advanced-modality cliff',sfx:'GULP.',tilt:'r',cost:{m:8,cr:20,st:1,fr:16},blocks:[
+    N(`mRNA. Circular RNA. CRISPR therapeutics. CAR-T. AAV gene therapy. The frontier of medicine \u2014 and the edge of the regulator\u2019s bandwidth.`),
+    bn(`CDSCO has <b>limited specialist scientific bandwidth</b> for these emerging modalities. Reviewers qualified to assess a gene therapy are scarce, so novel-platform files can stall not from risk but from capacity.`),
+    fx(`The bright spot: <b>NexCAR19</b> (ImmunoACT, an IIT-Bombay spin-out backed by Cipla) was approved in 2023 under a new advanced-therapy framework, and India\u2019s first gene-therapy trial (Hemophilia A) was cleared the same year. Proof the system <em>can</em> move \u2014 when it builds a dedicated lane.`)
+  ]},
+  {stage:'THE WORLD',title:'How other regulators run the race',sfx:'',tilt:'l',cost:{m:0,cr:0,st:0,fr:0},blocks:[
+    ab(`<b>USA:</b> the FDA pairs its 30-day IND with Breakthrough Therapy and RMAT designations that actively accelerate advanced therapies. <b>China (NMPA):</b> reforms cut clinical-trial approval times by an estimated <b>40\u201360%</b> and introduced implied consent and parallel review \u2014 the structural moves India hasn\u2019t made.`),
+    fx(`<b>The fix (a Mazumdar-Shaw favourite):</b> split the job. Give <b>scientific review</b> to an empowered ICMR regulatory-science arm; leave <b>licensing, GMP inspection and pharmacovigilance</b> with CDSCO. Add statutory SEC timelines, allow <b>parallel-phase review</b>, and stand up a <b>fast-track lane with specialist reviewers</b> for mRNA, CAR-T and gene therapy.`)
+  ]},
+ ]
+},
+/* ============================================================= CH3 RISHI */
+{
+ id:'device', issue:'ISSUE #4', difficulty:3,
+ hero:{name:'Rishi', role:'MedTech Founder', sym:'ch-rishi', color:'#d83a2f'},
+ title:'CLASS WARFARE',
+ quest:'Launch a medical device \u2014 and discover whether the centre or the state is his boss.',
+ logline:'Same rulebook, four risk classes, two different governments doing the licensing. Pick your class carefully.',
+ panels:[
+  {stage:'START',title:'A device is born',sfx:'BEEP!',tilt:'l',cost:{m:0,cr:0,st:0,fr:0},blocks:[
+    D('Rishi','ch-rishi',`Medical devices in India run on the <b>Medical Devices Rules, 2017</b>, under CDSCO and the DCGI. The whole thing turns on one word: <b>class</b>.`),
+    hp(`Devices are sorted by risk into <b>Class A</b> (low), <b>B</b> (low\u2013moderate), <b>C</b> (moderate\u2013high) and <b>D</b> (high), following the global GHTF system, across 24 product categories. Since 1 Oct 2023, essentially all classes need a licence to import and sell.`)
+  ]},
+  {type:'decision',stage:'CHOICE',title:'What are you building?',
+    prompt:'Class doesn\u2019t just set the paperwork \u2014 it decides which government regulates you. This is federalism you can hold in your hand.',
+    options:[
+      {pick:'LOW RISK',label:'A Class A/B device \u2014 say, a thermometer, a surgical glove, a simple monitor.',
+       effect:{m:6,cr:4,st:2,fr:6},verdict:'YOUR BOSS: THE STATE',
+       blocks:[
+        fx(`<b>Class A and B</b> are licensed by the <b>State Licensing Authority</b>. The lowest-risk, non-measuring/non-sterile Class A software and devices can even self-register online \u2014 the fastest route to market in the whole comic.`),
+        nt(`So a glove-maker answers to a state drug controller, while an MRI-maker answers to Delhi. Same rules, different rulers.`)
+       ]},
+      {pick:'HIGH RISK',label:'A Class C/D device \u2014 an implant, a stent, a ventilator, an AI diagnostic.',
+       effect:{m:14,cr:30,st:2,fr:14},verdict:'YOUR BOSS: THE CENTRE',
+       blocks:[
+        hp(`<b>Class C and D</b> are licensed centrally by CDSCO, with deeper technical review. Higher risk, longer evaluation, bigger dossier \u2014 reasonable in principle.`),
+        bn(`The friction: India\u2019s standard route leans on a <b>predicate device</b> already registered here. No predicate? You may need local clinical data and an <b>SEC review</b> \u2014 unless you qualify for a waiver after 2+ years of approval in a trusted reference country.`)
+       ]}
+    ]},
+  {stage:'STAGE 2',title:'The predicate problem',sfx:'CATCH-22!',tilt:'r',cost:{m:10,cr:18,st:1,fr:14},blocks:[
+    D('Rishi','ch-rishi',`My device is genuinely new, so there\u2019s no Indian predicate to point to \u2014 which is exactly when the extra clinical-data and committee burden kicks in. Innovation gets taxed.`),
+    bn(`The same CDSCO review backlog that slows drugs also slows devices and diagnostics. And at the high end \u2014 advanced imaging, implantable electronics \u2014 India still <b>imports</b> rather than makes, so much of the "approval" is import licensing.`),
+    hp(`The money is arriving anyway: <b>FDI in MedTech rose from $370M (2022) to $618M (2024)</b>, and Telangana\u2019s Medical Devices Park at Sultanpur is now India\u2019s largest such cluster, from orthopaedic implants to coronary stents.`)
+  ]},
+  {stage:'THE WORLD',title:'Other ways to clear a device',sfx:'',tilt:'l',cost:{m:0,cr:0,st:0,fr:0},blocks:[
+    ab(`<b>USA:</b> the FDA\u2019s <b>510(k)</b> route clears a device by showing it\u2019s equivalent to one already on the market; truly novel low/moderate-risk devices use the <b>De Novo</b> path, and the highest-risk ones need full <b>PMA</b> approval. <b>EU:</b> CE marking via independent Notified Bodies under the EU MDR.`),
+    fx(`<b>The fix:</b> a clearer <b>De Novo-style pathway</b> for novel devices without an Indian predicate, formal reliance on approvals from trusted regulators (so a device cleared by the FDA/EU isn\u2019t re-litigated from scratch), a faster software-as-a-medical-device lane, and dedicated reviewers to clear the backlog.`)
+  ]},
+ ]
+},
+/* ============================================================= CH4 URJA */
+{
+ id:'biofuel', issue:'ISSUE #5', difficulty:2,
+ hero:{name:'Urja', role:'Biofuel Entrepreneur', sym:'ch-urja', color:'#f2a900'},
+ title:'THE ONE THAT ACTUALLY WORKED',
+ quest:'Build an ethanol distillery \u2014 and sell every drop she can make.',
+ logline:'No 20-year wait. No mystery committee. A guaranteed buyer and a national deadline. This is what good policy looks like.',
+ panels:[
+  {stage:'START',title:'A different kind of journey',sfx:'VROOM!',tilt:'l',cost:{m:0,cr:0,st:0,fr:0},blocks:[
+    D('Urja','ch-urja',`Mira waited two decades for a committee. I have a guaranteed buyer, a fixed price, and a government that wants my product yesterday. Why the difference?`),
+    hp(`Ethanol runs under the <b>National Policy on Biofuels, 2018</b> (amended 2022) and the <b>Ethanol Blended Petrol (EBP) Programme</b>, championed by the <b>Ministry of Petroleum &amp; Natural Gas</b>. One ministry clearly owns it \u2014 already a contrast with the biotech free-for-all.`)
+  ]},
+  {type:'decision',stage:'CHOICE',title:'Pick your feedstock',
+    prompt:'Both sell. They differ in speed, politics and difficulty.',
+    options:[
+      {pick:'1G',label:'First-generation \u2014 sugarcane, molasses, surplus grain, maize.',
+       effect:{m:14,cr:60,st:2,fr:4},verdict:'FAST, BUT POLITICAL',
+       blocks:[
+        fx(`Mature tech, quick to build, and the workhorse that got India to <b>E20</b>. Feedstock prices are set annually and differentiated to keep it remunerative for farmers.`),
+        bn(`The catch is the "<b>food vs fuel</b>" debate and water-hungry cane. And success has bred a new problem: for 2025\u201326, distillers offered ~<b>17,760 million litres</b> against an EBP need of only ~10,500 \u2014 oversupply.`)
+       ]},
+      {pick:'2G',label:'Second-generation \u2014 crop residue, bamboo, cellulosic waste.',
+       effect:{m:26,cr:140,st:2,fr:10},verdict:'CLEANER, HARDER',
+       blocks:[
+        fx(`The genuinely clean opportunity \u2014 turning stubble and bamboo into fuel. Supported by the <b>Pradhan Mantri JI-VAN Yojana</b>; Numaligarh Refinery in Assam runs a commercial bamboo-based 2G plant.`),
+        bn(`Harder economics and still small scale \u2014 which is exactly why it needs the viability-gap funding the policy provides.`)
+       ]}
+    ]},
+  {stage:'THE SECRET SAUCE',title:'Why this one works',sfx:'CHA-CHING!',tilt:'r',cost:{m:8,cr:0,st:3,fr:0},blocks:[
+    D('Urja','ch-urja',`Watch how many friction points just\u2026 vanished.`),
+    hp(`The government stacked the deck <em>for</em> the entrepreneur: <b>guaranteed offtake</b> \u2014 public oil companies (IOCL, BPCL, HPCL) must buy blended ethanol on long-term agreements; <b>fixed remunerative prices</b>; a <b>6% interest-subvention</b> scheme that helped 200+ distilleries get built; <b>GST cut from 18% to 5%</b>; and an amendment to the Industries Act to <b>ease interstate ethanol movement</b>.`),
+    fx(`Above all: a <b>hard national target</b> with political ownership. The 20% blend (E20) goal was pulled forward from 2030 to 2025 \u2014 and hit in <b>2025, five years early</b>.`)
+  ]},
+  {stage:'THE SCOREBOARD',title:'What good policy buys',sfx:'',tilt:'l',cost:{m:0,cr:0,st:0,fr:0},blocks:[
+    hp(`Capacity went from under 2 billion litres (2014) to roughly <b>20 billion litres</b>. The government reports forex savings <b>well over \u20b91 lakh crore (~$17 billion)</b> since 2014, CO\u2082 cut by hundreds of lakh tonnes, and India now the <b>3rd-largest ethanol producer and consumer</b> on earth.`),
+    nt(`This is the same country, the same babudom, the same federal structure as the GM-mustard saga. The difference isn\u2019t capability. It\u2019s design.`)
+  ]},
+  {stage:'THE WORLD',title:'Company in the winners\u2019 circle',sfx:'',tilt:'r',cost:{m:0,cr:0,st:0,fr:0},blocks:[
+    ab(`<b>Brazil</b> built flex-fuel dominance over decades via its Proálcool programme; the <b>USA</b> uses the Renewable Fuel Standard to mandate corn-ethanol blending. India\u2019s sprint to E20 puts it firmly in this league \u2014 and it led the <b>Global Biofuels Alliance</b> at the G20 in 2023.`),
+    fx(`<b>The lesson for everything else:</b> a champion ministry + a guaranteed market + a dated target + scale-up capital. Point that exact recipe at biomanufacturing hubs and stalled agri-biotech, and watch them move too.`)
+  ]},
+ ]
+},
+/* ============================================================= CH5 SIA */
+{
+ id:'startup', issue:'ISSUE #6', difficulty:5,
+ hero:{name:'Sia', role:'Biotech Startup Founder', sym:'ch-sia', color:'#e84393'},
+ title:'THE VALLEY OF DEATH & THE ONE-WAY TICKET',
+ quest:'Fund a deep-science biotech from idea to a real company \u2014 without leaving India.',
+ logline:'The science clears every committee. Then she meets the thing no committee controls: capital.',
+ panels:[
+  {stage:'START',title:'Idea, meet money',sfx:'IDEA!',tilt:'l',cost:{m:0,cr:0,st:0,fr:0},blocks:[
+    D('Sia','ch-sia',`Approvals aren\u2019t my only boss. Drug development takes 8\u201312 years and oceans of patient capital. Where does an Indian deep-science founder get that?`),
+    hp(`The on-ramp is good: <b>BIRAC</b> (under DBT) hands out BIG grants up to \u20b950 lakh, and India has <b>95 bio-incubators and 12 biotech parks</b>. Getting started has rarely been easier.`)
+  ]},
+  {stage:'THE VALLEY',title:'The valley of death',sfx:'YIKES!',tilt:'r',cost:{m:18,cr:0,st:0,fr:20},blocks:[
+    D('Sia','ch-sia',`Then the grant ends and the VC cheque hasn\u2019t arrived. The Series A\u2013B gap \u2014 roughly \u20b95\u201350 crore for deep science \u2014 is where good companies quietly die.`),
+    bn(`India\u2019s venture pool is shallow for biotech: it drew an estimated <b>$4\u20135 billion</b> in life-sciences VC over 2018\u201322, versus China\u2019s <b>$45 billion</b> \u2014 about one-tenth. Indian biotech raised just <b>$199.6M across 16 deals in 2023</b>, down from <b>$938.8M across 31 deals in 2022</b>.`),
+    nt(`Underneath it all, India\u2019s gross R&D spend is ~0.65\u20130.7% of GDP vs an OECD average near 2.7%, and private players fund only ~36% of it (vs ~78% in the US).`)
+  ]},
+  {type:'decision',stage:'THE CHOICE',title:'Where do you incorporate?',
+    prompt:'The most consequential, least-discussed regulatory decision in Indian biotech. And SEBI has already made it for her.',
+    options:[
+      {pick:'STAY',label:'Stay in India. Bootstrap, chase scarce domestic VC, wait it out.',
+       effect:{m:24,cr:0,st:0,fr:30},verdict:'STUCK IN THE VALLEY',
+       blocks:[
+        bn(`Indian exchanges (NSE/BSE) <b>don\u2019t allow pre-revenue, research-stage biotech to list</b> \u2014 SEBI\u2019s main board wants profitability. With no public-market exit at home, late-stage capital stays away, and many promising companies stall.`)
+       ]},
+      {pick:'LEAVE',label:'Re-domicile to Delaware or Singapore to reach deep capital markets.',
+       effect:{m:6,cr:0,st:1,fr:6},verdict:'THE BRAIN DRAIN, INCORPORATED',
+       blocks:[
+        ab(`<b>Nasdaq</b> lists pre-revenue biotech as a matter of course. China\u2019s <b>STAR Market</b> (2019) mobilised ~$130B; Hong Kong\u2019s <b>Chapter 18A</b> (2018) brought 70+ pre-revenue biotechs and ~$25B.`),
+        bn(`Rational for the founder \u2014 ruinous for the country. The <b>IP, the high-value jobs and the future tax base</b> emigrate with the cap table. This is a policy choice India keeps making by inaction.`)
+       ]}
+    ]},
+  {stage:'THE WORLD',title:'How patient capital is built',sfx:'',tilt:'l',cost:{m:0,cr:0,st:0,fr:0},blocks:[
+    ab(`The winners pair public markets that <b>accept scientific risk</b> with public money that <b>de-risks early</b> \u2014 see the <b>Israel Innovation Authority</b>, which uses government capital to crowd private investors in.`),
+    fx(`<b>The fix:</b> a SEBI <b>Innovation &amp; Biotech Board</b> (no profitability requirement, ~3 years of R&D, milestone disclosure, limited retail access) so companies list <em>here</em>; a <b>\u20b920,000 crore National Biotech Venture Fund</b> as a fund-of-funds with 2:1 private matching and a Tier-2/3 + East/NE ring-fence; fast-track BIRAC\u2019s proposed $3B fund; and a legislated push to <b>2% of GDP on R&D by 2030</b> with a 200% super-deduction on incremental research.`)
+  ]},
+ ]
+}
+];
+
+/* ================= REFEREES ================= */
+const REFS = [
+ {min:'RDAC',name:'RDAC',full:'rDNA Advisory Committee',who:'DBT (Science Ministry)',p:'The think-tank. Advises on the biosafety of emerging techniques. All vibes, no veto.'},
+ {min:'IBSC',name:'IBSC',full:'Institutional Biosafety Committee',who:'Your own institution',p:'The home-room teacher. Clears contained lab/greenhouse work and reports up to RCGM. First gate for almost everything genetic.'},
+ {min:'RCGM',name:'RCGM',full:'Review Committee on Genetic Manipulation',who:'DBT (Science Ministry)',p:'The science examiner. Risk-assesses GMOs and recommends confined field trials. Recently sorted work into risk Categories I\u2013III.'},
+ {min:'GEAC',name:'GEAC',full:'Genetic Engineering Appraisal Committee',who:'Environment Ministry',p:'The apex boss for environmental release of GMOs. Cleared GM mustard and Bt brinjal \u2014 then watched politics overrule it.'},
+ {min:'SBCC',name:'SBCC',full:'State Biotechnology Coordination Committee',who:'State governments',p:'State-level monitoring \u2014 and, via No-Objection Certificates, an unofficial state veto on national approvals.'},
+ {min:'DLC',name:'DLC',full:'District Level Committee',who:'District authorities',p:'Local supervision and compliance on the ground. The most local rung of the 1989 ladder.'},
+ {min:'CDSCO / DCGI',name:'CDSCO',full:'Central Drugs Standard Control Organisation',who:'Health Ministry',p:'The drug, vaccine, biologic and device regulator, led by the Drugs Controller General of India. Powerful, world-relevant \u2014 and stretched thin on advanced modalities.'},
+ {min:'SEC',name:'SEC',full:'Subject Expert Committee',who:'Within CDSCO',p:'The panel of external experts that reviews trial and drug applications. Brilliant people, no statutory clock \u2014 the single biggest pharma bottleneck.'},
+ {min:'FSSAI',name:'FSSAI',full:'Food Safety & Standards Authority of India',who:'Health Ministry',p:'Guards GM-food safety and labelling. Has received GM-food applications since 2017 and processed exactly zero.'},
+ {min:'CIBRC',name:'CIBRC',full:'Central Insecticides Board & Registration Committee',who:'Agriculture Ministry',p:'Registers biopesticides and biofertilisers under the Insecticides Act, 1968.'},
+ {min:'CPCB / SPCBs',name:'CPCB',full:'Central & State Pollution Control Boards',who:'Environment Ministry / States',p:'Environmental clearances and waste rules for bio-industrial facilities \u2014 the green tax on the factory floor.'},
+ {min:'BIRAC',name:'BIRAC',full:'Biotechnology Industry Research Assistance Council',who:'DBT (Science Ministry)',p:'Not a gatekeeper \u2014 the cheerleader. Funds and incubates startups (BIG grants), and has proposed a multi-billion-dollar biotech venture fund.'}
+];
+
+/* ================= ENGINE ================= */
+const $ = s=>document.querySelector(s);
+const state = {}; // per-chapter {months,crore,stamps,frustration}
+CHAPTERS.forEach(c=>state[c.id]={months:0,crore:0,stamps:0,frustration:0,activated:{}});
+let activeChapter = null;
+
+function avatarSVG(sym){ return sym ? `<svg viewBox="0 0 100 100" width="66" height="66" aria-hidden="true"><use href="#${sym}"/></svg>` : ''; }
+
+function blockHTML(b){
+  switch(b.k){
+    case 'd':{
+      const av = b.sym ? `<span class="avatar">${avatarSVG(b.sym)}</span>` : `<span class="avatar" style="display:grid;place-items:center;font-family:'Anton';font-size:1.6rem">?</span>`;
+      return `<div class="beat ${b.side==='right'?'right':''}">${av}<div class="bubble"><span class="nm">${b.who}</span>${b.text}</div></div>`;
+    }
+    case 'b': return `<div class="beat narrator"><div class="bubble">${b.text}</div></div>`;
+    case 'hp': return `<div class="mod happening"><span class="lab">What\u2019s actually happening</span><p>${b.t}</p></div>`;
+    case 'bn': return `<div class="mod bottleneck"><span class="lab">\u26A0 The bottleneck</span><p>${b.t}</p></div>`;
+    case 'ab': return `<div class="mod abroad"><span class="lab">\uD83C\uDF0D Meanwhile, abroad</span><p>${b.t}</p></div>`;
+    case 'fx': return `<div class="mod fix"><span class="lab">\u2605 The fix</span><p>${b.t}</p></div>`;
+    case 'nt': return `<div class="mod note"><span class="lab">Practitioner\u2019s note</span><p>${b.t}</p></div>`;
+  }
+  return '';
+}
+
+function costTag(cost){
+  if(!cost) return '';
+  const parts=[];
+  if(cost.m) parts.push(`<span class="t">+${cost.m} mo</span>`);
+  if(cost.cr) parts.push(`<span class="m">+\u20b9${cost.cr} cr</span>`);
+  if(cost.st) parts.push(`<span>+${cost.st} \uD83D\uDCCB</span>`);
+  return parts.length?`<div class="cost">${parts.join('')}</div>`:'';
+}
+
+function panelHTML(p,idx){
+  const tilt = idx%3===0?'tilt-l':(idx%3===1?'tilt-r':'');
+  if(p.type==='decision'){
+    const opts = p.options.map((o,i)=>`<button class="choice" data-opt="${i}"><span class="pick">${o.pick}</span>${o.label}</button>`).join('');
+    const outs = p.options.map((o,i)=>`<div class="outcome" data-out="${i}"><div class="verdict">${o.verdict}</div>${o.blocks.map(blockHTML).join('')}</div>`).join('');
+    return `<div class="panel decision ${tilt}" data-decision="1">
+      <span class="stage">${p.stage}</span><h4>${p.title}</h4>
+      <p class="prompt">${p.prompt}</p>
+      <div class="choices">${opts}</div>${outs}</div>`;
+  }
+  return `<div class="panel ${tilt}" ${p.cost?`data-cost='${JSON.stringify(p.cost)}'`:''}>
+    ${p.sfx?`<span class="sfx sfx-corner">${p.sfx}</span>`:''}
+    ${costTag(p.cost)}
+    <span class="stage">${p.stage}</span><h4>${p.title}</h4>
+    ${p.blocks.map(blockHTML).join('')}</div>`;
+}
+
+function chapterHTML(c){
+  const panels = c.panels.map((p,i)=>panelHTML(p,i)).join('');
+  return `<section class="chapter" id="ch-${c.id}" data-chid="${c.id}">
+    <div class="chapter-banner">
+      <span class="who"><svg viewBox="0 0 100 100" width="84" height="84"><use href="#${c.hero.sym}"/></svg></span>
+      <div class="meta">
+        <div class="issue">${c.issue} \u00B7 ${c.hero.role}</div>
+        <h2>${c.title}</h2>
+        <div class="logline"><b style="color:var(--gold)">${c.hero.name}.</b> ${c.logline}</div>
+      </div>
+    </div>
+    <div class="wrap"><div class="panels">${panels}</div></div>
+  </section>`;
+}
+
+/* render chapters */
+$('#chapters').innerHTML = CHAPTERS.map(chapterHTML).join('');
+
+/* render hero rack */
+$('#rack').innerHTML = CHAPTERS.map(c=>{
+  const dots = Array.from({length:5},(_,i)=>`<span class="dot ${i<c.difficulty?'':'off'}">\u25C6</span>`).join('');
+  return `<button class="hero-card" data-go="ch-${c.id}">
+    <span class="tag">${c.issue}</span>
+    <svg viewBox="0 0 100 100"><use href="#${c.hero.sym}"/></svg>
+    <h3>${c.hero.name}</h3>
+    <div class="role">${c.hero.role}</div>
+    <p class="quest">${c.quest}</p>
+    <div class="diff">Red tape: ${dots}</div>
+  </button>`;
+}).join('');
+
+/* render referees */
+$('#refs').innerHTML = REFS.map(r=>`<div class="ref">
+  <svg class="badge" viewBox="0 0 60 60"><use href="#badge"/></svg>
+  <span class="min">${r.min}</span>
+  <h5>${r.name}</h5>
+  <div class="full">${r.full}</div>
+  <p><b>Reports to:</b> ${r.who}</p>
+  <p>${r.p}</p>
+</div>`).join('');
+
+/* nav menu */
+$('#navmenu').innerHTML = CHAPTERS.map(c=>`<a href="#ch-${c.id}">${c.hero.name.split(' ').slice(-1)[0]==='Mendel'?'Mira':c.hero.name.split(' ')[0]}</a>`).join('') + `<a href="#referees">Referees</a><a href="#scorecard">Scorecard</a>`;
+
+/* ============ HUD ============ */
+const hud=$('#hud'), toplink=$('#toplink');
+let hudHidden=false;
+function fmtMonths(m){ if(m<12) return m+' mo'; const y=Math.floor(m/12), mm=m%12; return mm? `${y}y ${mm}m` : `${y} yr`; }
+function renderHUD(){
+  if(!activeChapter){ return; }
+  const c = CHAPTERS.find(x=>x.id===activeChapter);
+  const s = state[activeChapter];
+  $('#hudName').innerHTML = `<small>CASE FILE</small>${c.hero.name}`;
+  $('#hudTime').textContent = fmtMonths(s.months);
+  $('#hudMoney').textContent = s.crore>=100 ? `\u20b9${(s.crore/100).toFixed(1)} k cr` : `\u20b9${s.crore} cr`;
+  $('#hudStamps').textContent = s.stamps;
+  const f=Math.min(100,s.frustration);
+  $('#hudFrust').style.width=f+'%';
+  $('#hudFrustPct').textContent=f+'%';
+}
+function showHUD(){ if(!hudHidden){ hud.classList.add('show'); } }
+$('#hudClose').addEventListener('click',()=>{ hudHidden=true; hud.classList.remove('show'); });
+
+/* apply panel cost once when scrolled into view */
+function applyCost(chid,key,cost){
+  const s=state[chid];
+  if(s.activated[key]) return;
+  s.activated[key]=true;
+  s.months+=cost.m||0; s.crore+=cost.cr||0; s.stamps+=cost.st||0; s.frustration+=cost.fr||0;
+  if(chid===activeChapter) renderHUD();
+}
+
+/* reveal observer for panels + cost accrual */
+const panelObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      const chid = e.target.closest('.chapter')?.dataset.chid;
+      const costAttr = e.target.getAttribute('data-cost');
+      if(chid && costAttr){
+        const key = e.target.dataset.k || (e.target.dataset.k = chid+'-'+Math.random().toString(36).slice(2,8));
+        applyCost(chid,key,JSON.parse(costAttr));
+      }
+      panelObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.25});
+document.querySelectorAll('.panel').forEach(p=>panelObs.observe(p));
+
+/* active chapter observer -> switches HUD */
+const chapObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting && e.intersectionRatio>0.12){
+      activeChapter = e.target.dataset.chid;
+      renderHUD(); showHUD();
+    }
+  });
+},{threshold:[0.12,0.5]});
+document.querySelectorAll('.chapter[data-chid]').forEach(c=>chapObs.observe(c));
+
+/* top link visibility */
+const cover=$('#top');
+new IntersectionObserver(([e])=>{
+  if(e.isIntersecting){ toplink.classList.remove('show'); }
+  else { toplink.classList.add('show'); }
+},{threshold:0}).observe(cover);
+
+/* hide HUD when past all chapters (in scorecard/footer) */
+new IntersectionObserver(([e])=>{
+  if(e.isIntersecting){ hud.classList.remove('show'); }
+  else if(activeChapter && !hudHidden){ /* handled by chapObs */ }
+},{threshold:0.2}).observe($('#scorecard'));
+
+/* decision interactions */
+document.querySelectorAll('.panel.decision').forEach(panel=>{
+  const chid = panel.closest('.chapter').dataset.chid;
+  const decId = chid+'-dec-'+Math.random().toString(36).slice(2,6);
+  const chData = CHAPTERS.find(c=>c.id===chid);
+  // find which decision this is to read effects
+  const decData = chData.panels.find(p=>p.type==='decision' && p.title===panel.querySelector('h4').textContent);
+  panel.querySelectorAll('.choice').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(panel.dataset.locked) return;
+      panel.dataset.locked='1';
+      const i = +btn.dataset.opt;
+      btn.classList.add('chosen');
+      panel.querySelectorAll('.choice').forEach(b=>{ b.disabled=true; });
+      const out = panel.querySelector(`.outcome[data-out="${i}"]`);
+      out.classList.add('show');
+      // apply effect
+      const eff = decData?.options[i]?.effect;
+      if(eff){
+        const s=state[chid];
+        s.months+=eff.m||0; s.crore+=eff.cr||0; s.stamps+=eff.st||0; s.frustration+=eff.fr||0;
+        if(chid===activeChapter) renderHUD();
+      }
+    });
+  });
+});
+
+/* smooth-scroll hero cards + reset that chapter's run when entered fresh */
+document.querySelectorAll('[data-go]').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const id=card.dataset.go;
+    const el=document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+/* keyboard: cards are buttons already; ensure focusable nav works */
+</script>
+</body>
+</html>
